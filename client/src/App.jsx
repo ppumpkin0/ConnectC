@@ -10,6 +10,9 @@ import Register from './pages/Register.jsx'
 import Login from './pages/Login.jsx'
 import Verify from './pages/Verify.jsx'
 import Profile from './pages/Profile.jsx'
+import Events from './pages/Events.jsx'
+import EventDetail from './pages/EventDetail.jsx'
+import EventForm from './pages/EventForm.jsx'
 import { Help, Terms, Privacy, NotFound } from './pages/InfoPages.jsx'
 
 export default function App() {
@@ -27,7 +30,10 @@ export default function App() {
 
         {/* Sprint 2: posts and events */}
         <Route path="feed" element={<Placeholder title="Community feed" />} />
-        <Route path="events" element={<Placeholder title="Events" />} />
+        <Route path="events" element={<Events />} />
+        <Route path="events/new" element={<ProtectedRoute><EventForm /></ProtectedRoute>} />
+        <Route path="events/:id" element={<EventDetail />} />
+        <Route path="events/:id/edit" element={<ProtectedRoute><EventForm /></ProtectedRoute>} />
 
         {/* Sprint 3 (not built yet) */}
         <Route path="sports" element={<Placeholder title="Sports scores" />} />
