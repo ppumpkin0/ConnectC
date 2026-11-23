@@ -1,0 +1,178 @@
+/*
+ * Shared page components: page headers, filter bars, card lists, badges, detail pages, pagination.
+ * Hand-written with Flexbox and Grid, mobile-first (SQ#2).
+ */
+
+/* --- Page header: title on the left, main action on the right --- */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.page-header h1 { margin: 0; }
+.page-intro { color: var(--color-muted); }
+
+/* --- Filter bar --- */
+/* Phones: fields stack in one column. Wider screens: they sit in a row (auto-fit Grid). */
+.filters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  align-items: end;
+  padding: var(--space-4);
+  margin-bottom: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+.filters .field { margin: 0; }
+@media (min-width: 40rem) {
+  .filters { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+}
+
+/* --- Card grid (org directory) and card list (feed, events) --- */
+.card-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-4);
+}
+.card-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+.card h2,
+.card h3 { margin-bottom: var(--space-2); font-size: var(--text-lg); }
+.card h2 a,
+.card h3 a { color: var(--color-text); }
+.card__meta {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  margin-bottom: var(--space-2);
+}
+.card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.card__body { white-space: pre-wrap; overflow-wrap: anywhere; } /* keep line breaks; wrap long URLs */
+.empty {
+  padding: var(--space-8);
+  text-align: center;
+  color: var(--color-muted);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+}
+
+/* --- Badges (category, status) --- */
+.badge {
+  display: inline-block;
+  padding: 0.1rem var(--space-2);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  background: var(--color-gold-soft);
+  color: var(--color-ink);
+  border: 1px solid #e5c56b;
+}
+.badge--pending { background: #fff4d6; }
+.badge--approved { background: var(--color-success-bg); border-color: var(--color-success); color: var(--color-success); }
+.badge--rejected,
+.badge--cancelled { background: var(--color-error-bg); border-color: var(--color-error); color: var(--color-error); }
+
+/* --- Event row: date tile + details --- */
+.event-card {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+.date-tile {
+  text-align: center;
+  background: var(--color-ink);
+  color: var(--color-gold);
+  border-radius: var(--radius);
+  padding: var(--space-2) 0;
+  line-height: 1.1;
+}
+.date-tile__month { display: block; font-size: var(--text-sm); font-weight: 700; }
+.date-tile__day { display: block; font-size: var(--text-xl); font-weight: 800; }
+
+/* --- Detail pages --- */
+.detail {
+  display: grid;
+  gap: var(--space-6);
+}
+.detail-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0 0 var(--space-4);
+}
+.detail-list dt { font-weight: 700; }
+.detail-list dd { margin: 0; overflow-wrap: anywhere; }
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.back-link { display: inline-block; margin-bottom: var(--space-4); }
+
+/* Desktop: detail pages get a main column and a side column */
+@media (min-width: 60rem) {
+  .detail--split { grid-template-columns: 2fr 1fr; }
+}
+
+/* --- Composer (new post form) --- */
+.composer { margin-bottom: var(--space-6); }
+.composer .form { max-width: none; }
+.composer__row {
+  display: grid;
+  gap: var(--space-3);
+}
+@media (min-width: 40rem) {
+  .composer__row { grid-template-columns: 1fr 1fr; }
+}
+
+/* --- Checkbox list (profile clubs) --- */
+.checkbox-list {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-4);
+  max-height: 16rem;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-2);
+}
+.checkbox-list legend { font-weight: 600; padding: 0 var(--space-1); }
+.checkbox-list label { display: flex; gap: var(--space-2); align-items: center; }
+.checkbox-list input { width: 1.1rem; height: 1.1rem; }
+
+/* --- Danger zone (delete account) --- */
+.danger-zone {
+  border: 2px solid var(--color-error);
+}
+.danger-zone h2 { color: var(--color-error); }
+
+/* --- Pagination --- */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+/* --- Simple text pages (help, terms) --- */
+.prose { max-width: 45rem; }
+.prose h2 { margin-top: var(--space-8); }

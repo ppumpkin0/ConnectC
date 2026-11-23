@@ -1,0 +1,25 @@
+# Dependencies (re-created by `npm install`, never committed)
+node_modules/
+
+# Secrets: real config lives in .env, which is never committed (SC#9, SC#10).
+# .env.example IS committed so teammates know which variables to set.
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+coverage/
+
+# OS / editor noise
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# Patch files for teammates (shared directly, not committed)
+handoff/
+
+# Local-only working files (not part of the submission)
+CLAUDE.md
+docs/HANDOFF.md

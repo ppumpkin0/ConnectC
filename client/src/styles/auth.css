@@ -1,0 +1,13 @@
+/* Login, register, and verify pages: a centered card. Hand-written CSS. */
+.auth-card {
+  max-width: 30rem;
+  margin: var(--space-6) auto;
+  padding: var(--space-6);
+}
+.auth-card .form { max-width: none; }
+.auth-card .btn { width: 100%; }
+.auth-card__switch {
+  margin-top: var(--space-4);
+  margin-bottom: 0;
+  text-align: center;
+}
