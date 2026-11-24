@@ -1,0 +1,52 @@
+/*
+ * Design tokens: every color, size, and spacing value lives here as a CSS custom property.
+ * Change a value once and the whole site updates. Hand-written; no CSS framework.
+ *
+ * Palette: Towson-inspired gold and black (TBD-03 proposal, pending team approval).
+ * Contrast (SQ#1, WCAG AA needs 4.5:1 for normal text):
+ *   --color-text  #1a1a1a on --color-bg #ffffff   ≈ 17:1
+ *   --color-muted #555555 on #ffffff              ≈ 7.5:1
+ *   --color-gold  #ffbb00 on --color-ink #151515  ≈ 11:1 (header links, buttons)
+ *   gold is NEVER used as text on white (only ~1.7:1); use --color-link instead.
+ *   --color-link  #7a5300 on #ffffff              ≈ 6.6:1
+ *   --color-error #b00020 on #ffffff              ≈ 7:1
+ */
+:root {
+  /* Colors */
+  --color-ink: #151515;
+  --color-gold: #ffbb00;
+  --color-gold-soft: #fff4d6;
+  --color-bg: #ffffff;
+  --color-surface: #f6f6f4;
+  --color-border: #d6d6d0;
+  --color-text: #1a1a1a;
+  --color-muted: #555555;
+  --color-link: #7a5300;
+  --color-error: #b00020;
+  --color-error-bg: #fdecef;
+  --color-success: #1e6b34;
+  --color-success-bg: #e7f4ea;
+  --color-focus: #1a5fb4;
+
+  /* Typography: system fonts load instantly and read well on every OS */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+
+  /* Spacing scale: 4px steps, written in rem so it grows with 200% zoom (SQ#2) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  /* Shape and layout */
+  --radius: 8px;
+  --shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+  --content-max: 72rem;
+}

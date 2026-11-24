@@ -1,0 +1,131 @@
+/*
+ * Page shell: header, nav, main, footer (SRS §3.1). Built with Flexbox and CSS Grid.
+ * Mobile-first: base styles target small phones (320px). The media query adds the desktop layout (SQ#2).
+ */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column; /* footer stays at the bottom even on short pages */
+}
+
+/* --- Header --- */
+.site-header {
+  background: var(--color-ink);
+  color: var(--color-gold);
+}
+.site-header__inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.brand {
+  color: var(--color-gold);
+  font-weight: 800;
+  font-size: var(--text-lg);
+  text-decoration: none;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.header-actions a,
+.header-actions button {
+  color: var(--color-gold);
+}
+.link-button {
+  background: none;
+  border: none;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* --- Main navigation (Feed, Events, Organizations, Sports, Following) --- */
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: space-around;
+}
+.main-nav a {
+  display: block;
+  padding: var(--space-3) var(--space-2);
+  color: var(--color-ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+/* Phones show the short label ("Orgs"); desktop shows the full one. display:none also hides the
+   unused label from screen readers, so it's only announced once. */
+.main-nav li { flex: 1; text-align: center; }
+.nav-label--long { display: none; }
+.nav-label--short { display: inline; }
+.main-nav a.active {
+  box-shadow: inset 0 -3px 0 var(--color-ink); /* underline-style marker for the current page */
+}
+
+/* Small screens: nav is pinned to the bottom like an app tab bar (SRS §3.1) */
+.main-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--color-gold);
+  border-top: 1px solid var(--color-ink);
+  z-index: 10;
+}
+
+/* --- Main content --- */
+.site-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+}
+
+/* --- Footer (OR#4, SR#1: Help, Guidelines, Terms, Privacy on every page) --- */
+.site-footer {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-6) var(--space-4) calc(var(--space-12) + var(--space-6)); /* room for the bottom nav */
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.site-footer__inner { max-width: var(--content-max); margin: 0 auto; }
+
+/* --- Desktop (≥ 768px): nav moves under the header as a normal bar --- */
+@media (min-width: 48rem) {
+  .main-nav {
+    position: static;
+    border-top: none;
+    border-bottom: 1px solid var(--color-ink);
+  }
+  .main-nav ul {
+    justify-content: center;
+    gap: var(--space-6);
+    max-width: var(--content-max);
+    margin: 0 auto;
+  }
+  .main-nav li { flex: none; }
+  .main-nav a { font-size: var(--text-base); padding: var(--space-3) var(--space-4); }
+  .nav-label--long { display: inline; }
+  .nav-label--short { display: none; }
+  .site-footer { padding-bottom: var(--space-6); }
+}

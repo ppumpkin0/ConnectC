@@ -1,0 +1,20 @@
+/* ConfirmDialog (SR#2). Hand-written CSS on top of the native <dialog> element. */
+.confirm-dialog {
+  width: min(28rem, calc(100vw - 2rem)); /* never wider than a small phone screen (SQ#2) */
+  border: none;
+  border-radius: var(--radius);
+  padding: var(--space-6);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.3);
+}
+/* ::backdrop is the dimmed layer the browser draws behind a modal dialog */
+.confirm-dialog::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+.confirm-dialog h2 { font-size: var(--text-lg); }
+.confirm-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}

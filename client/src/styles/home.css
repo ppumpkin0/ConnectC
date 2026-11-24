@@ -1,0 +1,24 @@
+/* Landing page. Hand-written CSS. */
+.hero {
+  background: var(--color-ink);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: var(--space-8) var(--space-6);
+  margin-bottom: var(--space-8);
+  border-bottom: 6px solid var(--color-gold);
+}
+.hero h1 {
+  color: var(--color-gold);
+  font-size: clamp(1.75rem, 5vw, 3rem); /* scales smoothly from phone to desktop */
+  max-width: 20ch;
+}
+.hero__lead {
+  font-size: var(--text-lg);
+  max-width: 45rem;
+  color: #f2f2f2;
+}
+.hero .btn--secondary { background: transparent; color: #fff; border-color: #fff; }
+.hero .btn--secondary:hover { background: rgb(255 255 255 / 0.1); }
+.btn--gold { background: var(--color-gold); color: var(--color-ink); border-color: var(--color-gold); }
+.btn--gold:hover { background: #ffd04d; }
+.home-events { margin-top: var(--space-8); }
