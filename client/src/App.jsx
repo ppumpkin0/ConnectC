@@ -14,6 +14,8 @@ import OrgDirectory from './pages/OrgDirectory.jsx'
 import OrgDetail from './pages/OrgDetail.jsx'
 import OrgForm from './pages/OrgForm.jsx'
 import Admin from './pages/Admin.jsx'
+import Feed from './pages/Feed.jsx'
+import PostDetail from './pages/PostDetail.jsx'
 import { Help, Terms, Privacy, NotFound } from './pages/InfoPages.jsx'
 
 export default function App() {
@@ -34,7 +36,8 @@ export default function App() {
         <Route path="admin" element={<ProtectedRoute role="admin"><Admin /></ProtectedRoute>} />
 
         {/* Sprint 2: posts and events */}
-        <Route path="feed" element={<Placeholder title="Community feed" />} />
+        <Route path="feed" element={<Feed />} />
+        <Route path="posts/:id" element={<PostDetail />} />
         <Route path="events" element={<Placeholder title="Events" />} />
 
         {/* Sprint 3 (not built yet) */}

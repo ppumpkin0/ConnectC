@@ -59,6 +59,7 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/users', require('./routes/users'));
 app.use('/api/orgs', require('./routes/orgs'));
 app.use('/api/admin', require('./routes/admin'));
+app.use('/api/posts', require('./routes/posts'));
 
 // Unknown /api paths get a JSON 404 instead of an HTML page.
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found.' }));
