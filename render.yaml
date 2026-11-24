@@ -1,0 +1,39 @@
+# Render Blueprint (TR#1: deployable to a server). One free web service runs the whole app:
+# Express serves the built React site AND the /api routes from the same URL.
+# The database lives on TiDB Cloud (free, MySQL-compatible). See "Deploying" in README.md.
+services:
+  - type: web
+    name: campus-finder
+    runtime: node
+    plan: free
+    # Same area as the TiDB Cloud cluster (AWS us-east-1, N. Virginia) so each query is a short trip.
+    region: virginia
+    branch: main
+    # --include=dev: Vite (needed to build React) is a devDependency, and NODE_ENV=production
+    # would otherwise skip installing it.
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DB_SSL
+        value: "true"
+      - key: DB_NAME
+        value: campus_finder
+      - key: DB_PORT
+        value: "4000"
+      # Secrets: Render asks for these when you create the Blueprint (never commit them, SC#9).
+      - key: DB_HOST
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      # Render generates a long random value for this automatically.
+      - key: SESSION_SECRET
+        generateValue: true

@@ -6,6 +6,10 @@ require('dotenv').config({ path: path.join(__dirname, '..', '..', '.env') });
 
 const isTest = process.env.NODE_ENV === 'test';
 
+// Cloud MySQL hosts (e.g. TiDB Cloud) only accept encrypted connections. DB_SSL=true turns on TLS
+// and checks the server's certificate. Leave it unset for a local MySQL on your own laptop.
+const dbSsl = process.env.DB_SSL === 'true' ? { minVersion: 'TLSv1.2', rejectUnauthorized: true } : undefined;
+
 function required(name) {
   const value = process.env[name];
   if (!value) {
@@ -28,6 +32,7 @@ module.exports = {
     password: process.env.DB_PASSWORD || '',
     // Tests use a separate database so they can't overwrite demo data.
     database: isTest ? required('DB_NAME_TEST') : required('DB_NAME'),
+    ...(dbSsl && { ssl: dbSsl }),
   },
   session: {
     secret: required('SESSION_SECRET'),
