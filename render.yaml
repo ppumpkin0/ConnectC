@@ -6,6 +6,8 @@ services:
     name: campus-finder
     runtime: node
     plan: free
+    # Same area as the TiDB Cloud cluster (AWS us-east-1, N. Virginia) so each query is a short trip.
+    region: virginia
     branch: main
     # --include=dev: Vite (needed to build React) is a devDependency, and NODE_ENV=production
     # would otherwise skip installing it.
