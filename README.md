@@ -81,6 +81,29 @@ Run `npm run build`, then start the server with `NODE_ENV=production npm start`.
 built React app and the API from one process. Set the same variables as `.env.example` on the host,
 and put the site behind HTTPS (SC#1).
 
+### Live deployment: Render + TiDB Cloud (both free)
+```
+Browser ──https──▶ Render web service (Express: React pages + /api)  ──TLS──▶  TiDB Cloud (MySQL)
+```
+One link serves everything. The frontend is not hosted separately: login uses a `sameSite: 'lax'`
+session cookie, which only works when the pages and the API share one site.
+
+1. **Database (TiDB Cloud).** Create a free cluster, then copy the host, port, user, and password
+   from its **Connect** dialog. Load the tables and demo data from your laptop (repo root):
+   ```bash
+   DB_HOST=<host> DB_PORT=4000 DB_USER=<user> DB_PASSWORD=<password> DB_SSL=true npm run db:schema
+   DB_HOST=<host> DB_PORT=4000 DB_USER=<user> DB_PASSWORD=<password> DB_SSL=true npm run db:seed
+   ```
+2. **App (Render).** New → **Blueprint** → pick this repo. Render reads `render.yaml` (build and start
+   commands, health check, most settings) and asks for `DB_HOST`, `DB_USER`, `DB_PASSWORD`, and
+   `CLIENT_URL` (the site's own `https://….onrender.com` URL; it can be filled in after the first deploy).
+3. **Check.** `https://<your-app>.onrender.com/api/health` should return `{"ok":true,"db":true}`.
+
+Notes: the free Render service sleeps after ~15 minutes idle, so the first visit after that takes
+about a minute. Every push to `main` redeploys automatically. Verification links for new sign-ups
+appear in Render's **Logs** tab (no real email in the prototype); the seeded demo accounts are
+already verified.
+
 ## Troubleshooting
 - **`ER_ACCESS_DENIED_ERROR`**: `DB_USER`/`DB_PASSWORD` in `.env` don't match the MySQL user from step 2.
 - **`ECONNREFUSED 3306`**: MySQL isn't running (`brew services start mysql@8.0`).

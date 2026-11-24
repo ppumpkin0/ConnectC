@@ -34,6 +34,8 @@ async function run() {
     charset: 'utf8mb4',
     timezone: 'Z',
     multipleStatements: true, // allowed ONLY in this trusted admin script, never in the app pool
+    // Same rule as the app (see src/config.js): cloud MySQL hosts require TLS.
+    ...(process.env.DB_SSL === 'true' && { ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true } }),
   });
   try {
     await conn.query("SET time_zone = '+00:00'"); // OR#9: seed timestamps in UTC, same as the app
