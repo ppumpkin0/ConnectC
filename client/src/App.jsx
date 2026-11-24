@@ -10,6 +10,10 @@ import Register from './pages/Register.jsx'
 import Login from './pages/Login.jsx'
 import Verify from './pages/Verify.jsx'
 import Profile from './pages/Profile.jsx'
+import OrgDirectory from './pages/OrgDirectory.jsx'
+import OrgDetail from './pages/OrgDetail.jsx'
+import OrgForm from './pages/OrgForm.jsx'
+import Admin from './pages/Admin.jsx'
 import { Help, Terms, Privacy, NotFound } from './pages/InfoPages.jsx'
 
 export default function App() {
@@ -23,7 +27,11 @@ export default function App() {
         <Route path="login" element={<Login />} />
         <Route path="verify" element={<Verify />} />
         <Route path="profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-        <Route path="orgs" element={<Placeholder title="Organizations" />} />
+        <Route path="orgs" element={<OrgDirectory />} />
+        <Route path="orgs/new" element={<ProtectedRoute><OrgForm /></ProtectedRoute>} />
+        <Route path="orgs/:id" element={<OrgDetail />} />
+        <Route path="orgs/:id/edit" element={<ProtectedRoute><OrgForm /></ProtectedRoute>} />
+        <Route path="admin" element={<ProtectedRoute role="admin"><Admin /></ProtectedRoute>} />
 
         {/* Sprint 2: posts and events */}
         <Route path="feed" element={<Placeholder title="Community feed" />} />
